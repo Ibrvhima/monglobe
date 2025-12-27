@@ -1,0 +1,94 @@
+<div class="max-w-5xl mx-auto p-4 mt-20">
+
+  <!-- Loader initial -->
+  <div *ngIf="loading" class="flex justify-center mt-20">
+    <app-loader></app-loader>
+  </div>
+
+  <!-- Contenu principal -->
+  <div *ngIf="!loading && pokemon" class="bg-white rounded-2xl shadow p-6">
+
+    <!-- Header rapide -->
+    <div class="flex flex-col md:flex-row items-center gap-6">
+      <img
+        [src]="pokemon.sprite"
+        [alt]="pokemon.name"
+        class="w-40 h-40 object-contain"
+      />
+      <div class="text-center md:text-left">
+        <h1 class="text-3xl font-extrabold capitalize">{{ pokemon.name }}</h1>
+        <p class="text-gray-500">#{{ pokemon.id }}</p>
+
+        <!-- Types -->
+        <div class="flex gap-2 justify-center md:justify-start mt-2">
+          <span *ngFor="let type of pokemon.types"
+                class="px-3 py-1 rounded-full text-sm font-semibold text-white"
+                [ngClass]="{
+                  'bg-red-500': type.type.name === 'fire',
+                  'bg-blue-500': type.type.name === 'water',
+                  'bg-green-500': type.type.name === 'grass',
+                  'bg-yellow-400': type.type.name === 'electric',
+                  'bg-purple-500': type.type.name === 'poison',
+                  'bg-gray-500': type.type.name === 'normal'
+                }">
+            {{ type.type.name }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loader pour les stats -->
+    <div *ngIf="!statsLoaded" class="mt-6 flex justify-center">
+      <app-loader></app-loader>
+    </div>
+
+    <!-- Stats & Abilities -->
+    <div *ngIf="statsLoaded" class="mt-6">
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+        <div class="bg-gray-100 rounded-xl p-3">
+          <p class="text-sm text-gray-500">Taille</p>
+          <p class="font-bold">{{ pokemon.height / 10 }} m</p>
+        </div>
+        <div class="bg-gray-100 rounded-xl p-3">
+          <p class="text-sm text-gray-500">Poids</p>
+          <p class="font-bold">{{ pokemon.weight / 10 }} kg</p>
+        </div>
+        <div class="bg-gray-100 rounded-xl p-3 col-span-2">
+          <p class="text-sm text-gray-500">Abilities</p>
+          <p class="font-bold capitalize">
+            <span *ngFor="let ab of pokemon.abilities; let last = last">
+              {{ ab.ability.name }}<span *ngIf="!last">, </span>
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Statistiques -->
+      <div class="mt-8">
+        <h2 class="text-xl font-bold mb-4">Statistiques</h2>
+        <div *ngFor="let stat of pokemon.stats" class="mb-3">
+          <div class="flex justify-between text-sm font-semibold capitalize">
+            <span>{{ stat.stat.name }}</span>
+            <span>{{ stat.base_stat }}</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div class="bg-blue-600 h-2 rounded-full"
+                 [style.width.%]="stat.base_stat > 100 ? 100 : stat.base_stat">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Retour -->
+    <div class="text-center mt-8">
+      <a routerLink="/pokemons"
+         class="inline-flex items-center gap-2 text-sm text-blue-600 hover:text-blue-800 font-medium">
+        ← Retour aux Pokémons
+      </a>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,119 @@
+<div class="p-4 max-w-7xl mx-auto">
+
+  <!-- 🔍 Barre de recherche -->
+  <div class="relative max-w-xl mx-auto mt-15 mb-5">
+    <svg
+      class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        d="M21 21l-4.35-4.35M10 18a8 8 0 100-16 8 8 0 000 16z" />
+    </svg>
+
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="onSearchChange()"
+      placeholder="Rechercher un pays..."
+      class="w-full pl-10 pr-4 py-2 rounded-full border border-gray-300
+             bg-white shadow-sm
+             focus:outline-none focus:ring-2 focus:ring-blue-500
+             focus:border-blue-500 transition text-sm sm:text-base"
+    />
+  </div>
+
+  <!-- ⏳ Loader -->
+  <div *ngIf="loading" class="flex justify-center mt-10">
+    <app-loader></app-loader>
+  </div>
+
+  <!-- 🌍 Liste des pays -->
+  <div
+    *ngIf="!loading"
+    class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"
+  >
+    <div
+      *ngFor="let country of filteredCountries"
+      class="group bg-white rounded-xl overflow-hidden shadow
+             hover:shadow-lg transition p-2 sm:p-4"
+    >
+      <!-- Drapeau -->
+      <div class="relative h-24 sm:h-36 md:h-40 overflow-hidden rounded-lg">
+        <img
+          [src]="country.flags.svg"
+          [alt]="country.name.common"
+          class="w-full h-full object-cover
+                 transform group-hover:scale-105 transition duration-500"
+        />
+        <span
+          class="absolute top-2 left-2 bg-white/90
+                 text-xs font-semibold px-2 py-1 rounded-full shadow"
+        >
+          {{ country.region }}
+        </span>
+      </div>
+
+      <!-- Nom -->
+      <h2 class="text-sm sm:text-base font-bold text-center mt-2">
+        {{ country.name.common }}
+      </h2>
+
+      <!-- Bouton -->
+      <a
+        [routerLink]="[country.cca3]"
+        class="block mt-2 text-center text-white bg-blue-600
+               rounded-lg px-2 py-1 sm:px-4 sm:py-2
+               hover:bg-blue-700 transition
+               text-sm sm:text-base font-semibold"
+      >
+        Voir les détails
+      </a>
+    </div>
+  </div>
+
+  <!-- Pagination intelligente -->
+  <!-- Pagination intelligente -->
+<div
+  *ngIf="totalPages() > 1"
+  class="flex justify-center items-center mt-8 gap-2 flex-wrap text-sm"
+>
+  <!-- Précédent -->
+  <button
+    (click)="goToPage(currentPage - 1)"
+    [disabled]="currentPage === 1"
+    class="px-3 py-2 rounded-lg bg-gray-200 hover:bg-gray-300
+           disabled:opacity-50 flex items-center gap-1"
+  >
+    <span class="text-lg">←</span>
+    <span class="hidden sm:inline">Précédent</span>
+  </button>
+
+  <!-- Pages visibles -->
+  <button
+    *ngFor="let page of visiblePages"
+    (click)="goToPage(page)"
+    [ngClass]="{
+      'bg-blue-600 text-white': currentPage === page,
+      'bg-gray-100 hover:bg-gray-200': currentPage !== page
+    }"
+    class="px-3 py-2 rounded-lg font-semibold transition"
+  >
+    {{ page }}
+  </button>
+
+  <!-- Suivant -->
+  <button
+    (click)="goToPage(currentPage + 1)"
+    [disabled]="currentPage === totalPages()"
+    class="px-3 py-2 rounded-lg bg-gray-200 hover:bg-gray-300
+           disabled:opacity-50 flex items-center gap-1"
+  >
+    <span class="hidden sm:inline">Suivant</span>
+    <span class="text-lg">→</span>
+  </button>
+</div>
+
+</div>

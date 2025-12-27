@@ -1,0 +1,115 @@
+<div class="p-4 max-w-7xl mx-auto">
+
+  <!-- 🔍 Barre de recherche -->
+  <div class="relative max-w-xl mx-auto mt-16 mb-6">
+    <svg
+      class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M21 21l-4.35-4.35M10 18a8 8 0 100-16 8 8 0 000 16z"
+      />
+    </svg>
+
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="onSearchChange()"
+      placeholder="Rechercher un Pokémon..."
+      class="w-full pl-10 pr-4 py-2 rounded-full border border-gray-300
+             bg-white shadow-sm
+             focus:outline-none focus:ring-2 focus:ring-yellow-500
+             focus:border-yellow-500 transition text-sm sm:text-base"
+    />
+  </div>
+
+  <!-- ⏳ Loader -->
+  <div *ngIf="loading" class="flex justify-center mt-10">
+    <app-loader></app-loader>
+  </div>
+
+  <!-- 🧩 Liste des Pokémons -->
+  <div
+    *ngIf="!loading"
+    class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"
+  >
+    <div
+      *ngFor="let pokemon of filteredPokemons"
+      class="group bg-white rounded-xl overflow-hidden shadow
+             hover:shadow-lg transition p-3 flex flex-col items-center"
+    >
+      <!-- Image Pokémon -->
+      <div class="relative h-24 sm:h-32 md:h-36 flex items-center justify-center">
+        <img
+          [src]="pokemon.image"
+          [alt]="pokemon.name"
+          class="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32
+                 object-contain transform
+                 group-hover:scale-110 transition duration-300"
+        />
+      </div>
+
+      <!-- Nom -->
+      <h2 class="mt-3 text-sm sm:text-base font-bold capitalize text-gray-800">
+        {{ pokemon.name }}
+      </h2>
+
+      <!-- Bouton détails -->
+      <a
+  [routerLink]="['/pokemons', pokemon.name]"
+  class="block mt-2 text-center bg-blue-600 text-white py-0.5 px-3 rounded-lg
+         hover:bg-blue-700 transition font-semibold"
+>
+   détails
+</a>
+    </div>
+  </div>
+
+  <!-- Pagination intelligente -->
+  <div
+    *ngIf="totalPages() > 1"
+    class="flex justify-center items-center mt-8 gap-2 flex-wrap text-sm"
+  >
+    <!-- Précédent -->
+    <button
+      (click)="goToPage(currentPage - 1)"
+      [disabled]="currentPage === 1"
+      class="px-3 py-2 rounded-lg bg-gray-200 hover:bg-gray-300
+             disabled:opacity-50 flex items-center gap-1"
+    >
+      <span class="text-lg">←</span>
+      <span class="hidden sm:inline">Précédent</span>
+    </button>
+
+    <!-- Pages visibles (5 max) -->
+    <button
+      *ngFor="let page of visiblePages"
+      (click)="goToPage(page)"
+      [ngClass]="{
+        'bg-yellow-500 text-white': currentPage === page,
+        'bg-gray-100 hover:bg-gray-200': currentPage !== page
+      }"
+      class="px-3 py-2 rounded-lg font-semibold transition"
+    >
+      {{ page }}
+    </button>
+
+    <!-- Suivant -->
+    <button
+      (click)="goToPage(currentPage + 1)"
+      [disabled]="currentPage === totalPages()"
+      class="px-3 py-2 rounded-lg bg-gray-200 hover:bg-gray-300
+             disabled:opacity-50 flex items-center gap-1"
+    >
+      <span class="hidden sm:inline">Suivant</span>
+      <span class="text-lg">→</span>
+    </button>
+  </div>
+
+</div>
