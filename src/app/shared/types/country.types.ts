@@ -8,6 +8,8 @@ export interface CountryListItem {
   };
   region: string;
   cca3: string;
+  population: number;
+  area: number;
 }
 
 export interface CountryDetail extends CountryListItem {

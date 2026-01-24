@@ -12,7 +12,7 @@ export class CountryService {
   // Liste des pays avec les champs nécessaires pour la page liste
   getAllCountries(): Observable<CountryListItem[]> {
     return this.http.get<CountryListItem[]>(
-      `${this.apiUrl}/all?fields=name,flags,region,cca3`
+      `${this.apiUrl}/all?fields=name,flags,region,cca3,population,area`
     ).pipe(shareReplay(1));
   }
 
