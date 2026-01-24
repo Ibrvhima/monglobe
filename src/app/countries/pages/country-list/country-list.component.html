@@ -1,119 +1,188 @@
-<div class="p-4 max-w-7xl mx-auto">
-
-  <!-- 🔍 Barre de recherche -->
-  <div class="relative max-w-xl mx-auto mt-15 mb-5">
-    <svg
-      class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
-      xmlns="http://www.w3.org/2000/svg"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-    >
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-        d="M21 21l-4.35-4.35M10 18a8 8 0 100-16 8 8 0 000 16z" />
-    </svg>
-
-    <input
-      type="text"
-      [(ngModel)]="searchTerm"
-      (ngModelChange)="onSearchChange()"
-      placeholder="Rechercher un pays..."
-      class="w-full pl-10 pr-4 py-2 rounded-full border border-gray-300
-             bg-white shadow-sm
-             focus:outline-none focus:ring-2 focus:ring-blue-500
-             focus:border-blue-500 transition text-sm sm:text-base"
-    />
-  </div>
-
-  <!-- ⏳ Loader -->
-  <div *ngIf="loading" class="flex justify-center mt-10">
-    <app-loader></app-loader>
-  </div>
-
-  <!-- 🌍 Liste des pays -->
-  <div
-    *ngIf="!loading"
-    class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"
-  >
-    <div
-      *ngFor="let country of filteredCountries"
-      class="group bg-white rounded-xl overflow-hidden shadow
-             hover:shadow-lg transition p-2 sm:p-4"
-    >
-      <!-- Drapeau -->
-      <div class="relative h-24 sm:h-36 md:h-40 overflow-hidden rounded-lg">
-        <img
-          [src]="country.flags.svg"
-          [alt]="country.name.common"
-          class="w-full h-full object-cover
-                 transform group-hover:scale-105 transition duration-500"
-        />
-        <span
-          class="absolute top-2 left-2 bg-white/90
-                 text-xs font-semibold px-2 py-1 rounded-full shadow"
-        >
-          {{ country.region }}
-        </span>
+<div class="min-h-screen bg-gray-50">
+  <!-- Header avec statistiques -->
+  <div class="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-40 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col sm:flex justify-between items-center gap-4">
+        <div>
+          <h1 class="text-2xl font-bold text-gray-900">Explorer les Pays</h1>
+          <p class="text-sm text-gray-600">Découvrez {{ countries.length || 0 }} destinations</p>
+        </div>
+        
+        <!-- Statistiques en temps réel -->
+        <div class="flex flex-wrap gap-4 text-center">
+          <div class="bg-blue-50 rounded-lg px-3 py-2">
+            <div class="text-2xl font-bold text-blue-600">{{ countries.length || 0 }}</div>
+            <div class="text-xs text-blue-600">Total Pays</div>
+          </div>
+          <div class="bg-green-50 rounded-lg px-3 py-2">
+            <div class="text-2xl font-bold text-green-600">{{ filteredCountries.length || 0 }}</div>
+            <div class="text-xs text-green-600">Filtrés</div>
+          </div>
+          <div class="bg-purple-50 rounded-lg px-3 py-2">
+            <div class="text-2xl font-bold text-purple-600">{{ regions.length || 0 }}</div>
+            <div class="text-xs text-purple-600">Régions</div>
+          </div>
+        </div>
       </div>
-
-      <!-- Nom -->
-      <h2 class="text-sm sm:text-base font-bold text-center mt-2">
-        {{ country.name.common }}
-      </h2>
-
-      <!-- Bouton -->
-      <a
-        [routerLink]="[country.cca3]"
-        class="block mt-2 text-center text-white bg-blue-600
-               rounded-lg px-2 py-1 sm:px-4 sm:py-2
-               hover:bg-blue-700 transition
-               text-sm sm:text-base font-semibold"
-      >
-        Voir les détails
-      </a>
     </div>
   </div>
 
-  <!-- Pagination intelligente -->
-  <!-- Pagination intelligente -->
-<div
-  *ngIf="totalPages() > 1"
-  class="flex justify-center items-center mt-8 gap-2 flex-wrap text-sm"
->
-  <!-- Précédent -->
-  <button
-    (click)="goToPage(currentPage - 1)"
-    [disabled]="currentPage === 1"
-    class="px-3 py-2 rounded-lg bg-gray-200 hover:bg-gray-300
-           disabled:opacity-50 flex items-center gap-1"
-  >
-    <span class="text-lg">←</span>
-    <span class="hidden sm:inline">Précédent</span>
-  </button>
+  <!-- Contenu principal -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-8">
+    
+    <!-- 🔍 Barre de recherche avancée -->
+    <div class="bg-white rounded-xl shadow-lg p-4 mb-8">
+      <div class="flex flex-col sm:flex gap-4">
+        <!-- Champ de recherche -->
+        <div class="flex-1">
+          <div class="relative">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6M3 12a8 8 0 100-16 8 8 0 000 16z" />
+            </svg>
+            <input
+              type="text"
+              [(ngModel)]="searchTerm"
+              (ngModelChange)="onSearchChange()"
+              placeholder="Rechercher un pays..."
+              class="w-full pl-10 pr-4 py-3 rounded-full border border-gray-300 bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition text-sm sm:text-base"
+            />
+          </div>
+        </div>
+        
+        <!-- Filtres améliorés -->
+        <div class="flex flex-wrap gap-2 justify-center lg:justify-start">
+          <button
+            (click)="setFilter('all')"
+            [class]="filter === 'all' ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-lg transform scale-105' : 'bg-gray-200 text-gray-700 hover:bg-gray-300 hover:scale-105'"
+            class="px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 transform hover:-translate-y-1"
+          >
+            <svg class="w-4 h-4 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+            Tous
+          </button>
+          
+          <!-- Filtres dynamiques basés sur les régions disponibles -->
+          <button
+            *ngFor="let region of getAvailableRegions()"
+            (click)="setFilter(region.key)"
+            [class]="filter === region.key ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-lg transform scale-105' : 'bg-gray-200 text-gray-700 hover:bg-gray-300 hover:scale-105'"
+            class="px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 transform hover:-translate-y-1"
+          >
+            {{ region.emoji }} {{ region.name }}
+          </button>
+        </div>
+        
+        <!-- Affichage de débogage -->
+        <div class="mt-4 text-xs text-gray-500 text-center">
+          Filtre actif: {{ filter }} | Régions disponibles: {{ regions.join(', ') }}
+        </div>
+      </div>
+    </div>
 
-  <!-- Pages visibles -->
-  <button
-    *ngFor="let page of visiblePages"
-    (click)="goToPage(page)"
-    [ngClass]="{
-      'bg-blue-600 text-white': currentPage === page,
-      'bg-gray-100 hover:bg-gray-200': currentPage !== page
-    }"
-    class="px-3 py-2 rounded-lg font-semibold transition"
-  >
-    {{ page }}
-  </button>
+    <!-- 🗺️ Cartes des pays avec design moderne -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div
+        *ngFor="let country of paginatedCountries"
+        class="group bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2"
+      >
+        <!-- Drapeau -->
+        <div class="relative h-32 sm:h-40 overflow-hidden rounded-t-xl">
+          <img
+            [src]="country.flags.svg"
+            [alt]="country.name.common"
+            loading="lazy"
+            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+          />
+          <span class="absolute top-2 left-2 bg-white/90 text-xs font-semibold px-2 py-1 rounded-full shadow">
+            {{ country.region }}
+          </span>
+        </div>
 
-  <!-- Suivant -->
-  <button
-    (click)="goToPage(currentPage + 1)"
-    [disabled]="currentPage === totalPages()"
-    class="px-3 py-2 rounded-lg bg-gray-200 hover:bg-gray-300
-           disabled:opacity-50 flex items-center gap-1"
-  >
-    <span class="hidden sm:inline">Suivant</span>
-    <span class="text-lg">→</span>
-  </button>
-</div>
+        <!-- Contenu de la carte -->
+        <div class="p-4">
+          <!-- Nom du pays -->
+          <h3 class="text-lg font-semibold text-gray-900 mb-1 truncate">
+            {{ country.name.common }}
+          </h3>
+          
+          <!-- Informations clés -->
+          <div class="flex flex-wrap gap-2 text-xs text-gray-500 mb-3">
+            <span class="px-2 py-1 bg-gray-100 rounded-full">{{ country.cca3 }}</span>
+            <span class="px-2 py-1 bg-gray-100 rounded-full">{{ country.population | number }}</span>
+            <span class="px-2 py-1 bg-gray-100 rounded-full">{{ country.area | number }} km²</span>
+          </div>
 
+          <!-- Actions -->
+          <div class="flex gap-2 mt-4">
+            <a
+              [routerLink]="['/countries', country.cca3]"
+              class="flex-1 px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors duration-200 text-center"
+            >
+              Détails
+            </a>
+            <button
+              (click)="toggleFavorite(country)"
+              [class]="isFavorite(country) ? 'bg-red-500 hover:bg-red-600' : 'bg-gray-200 hover:bg-gray-300 text-gray-700 hover:text-gray-900'"
+              class="flex-1 px-3 py-2 rounded-lg transition-colors duration-200 text-center"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.277L2.83 4.21l1.418 1.418m0 0L2.83 6.277v7.719M9 21l-5.5-5m5.5 5v-7.719m0 0h-7.219L12 16.519m-7.219 0H9.5407L12 13.819l3.18 3.18M15 6.681l-3.18 3.18M9 21l-5.5-5m5.5 5v-7.719m0 0h-7.219L12 13.819l3.18 3.18"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 📊 Pagination intelligente -->
+    <div *ngIf="totalPages() > 1" class="flex justify-center items-center mt-8 gap-2 flex-wrap text-sm">
+      <!-- Précédent -->
+      <button
+        (click)="goToPage(currentPage - 1)"
+        [disabled]="currentPage === 1"
+        class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 disabled:opacity-50 flex items-center gap-1"
+      >
+        <span class="text-lg">←</span>
+        <span class="hidden sm:inline">Précédent</span>
+      </button>
+
+      <!-- Pages visibles -->
+      <button
+        *ngFor="let page of visiblePages"
+        (click)="goToPage(page)"
+        [ngClass]="{
+          'bg-blue-600 text-white': currentPage === page,
+          'bg-gray-200 hover:bg-gray-300': currentPage !== page
+        }"
+        class="px-4 py-2 rounded-lg font-semibold transition-colors"
+      >
+        {{ page }}
+      </button>
+
+      <!-- Suivant -->
+      <button
+        (click)="goToPage(currentPage + 1)"
+        [disabled]="currentPage === totalPages()"
+        class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 disabled:opacity-50 flex items-center gap-1"
+      >
+        <span class="hidden sm:inline">Suivant</span>
+        <span class="text-lg">→</span>
+      </button>
+    </div>
+
+    <!-- 📊 Message si aucun résultat -->
+    <div *ngIf="!loading && filteredCountries.length === 0" class="text-center py-12">
+      <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 115.656 0 4 4 0 011.656 0M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+      </svg>
+      <h3 class="text-lg font-medium text-gray-600 mb-2">Aucun pays trouvé</h3>
+      <p class="text-gray-500">Essayez une autre recherche</p>
+    </div>
+
+    <!-- Loader -->
+    <div *ngIf="loading" class="flex justify-center py-12">
+      <app-loader></app-loader>
+    </div>
+  </div>
 </div>

@@ -1,3 +1,106 @@
-<footer class="bg-gray-900 text-white text-center py-4 mt-auto">
-  © 2025 Explore World. Tous droits réservés.
+<footer class="bg-gradient-to-r from-blue-50 via-purple-50 to-indigo-50 dark:from-indigo-900 dark:via-purple-900 dark:to-pink-900 border-t border-blue-200 dark:border-indigo-800">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      
+      <!-- Brand - Couleurs Douces -->
+      <div class="space-y-4">
+        <div class="flex items-center space-x-2">
+          <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 dark:from-blue-600 dark:to-purple-600 rounded-lg flex items-center justify-center shadow-lg">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <span class="text-lg font-semibold text-gray-800 dark:text-white">MonGlobe</span>
+        </div>
+        <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+          Explorez le monde et découvrez des créatures fascinantes à travers une expérience immersive.
+        </p>
+      </div>
+
+      <!-- Navigation - Couleurs Douces -->
+      <div class="space-y-4">
+        <h3 class="text-sm font-semibold text-gray-800 dark:text-white">Navigation</h3>
+        <ul class="space-y-2">
+          <li>
+            <a routerLink="/" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 text-sm transition-colors">
+              Accueil
+            </a>
+          </li>
+          <li>
+            <a routerLink="/countries" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 text-sm transition-colors">
+              Pays
+            </a>
+          </li>
+          <li>
+            <a routerLink="/pokemon" class="text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 text-sm transition-colors">
+              Pokémons
+            </a>
+          </li>
+          <li>
+            <a routerLink="/favorites" class="text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 text-sm transition-colors">
+              Favoris
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Ressources - Couleurs Douces -->
+      <div class="space-y-4">
+        <h3 class="text-sm font-semibold text-gray-800 dark:text-white">Ressources</h3>
+        <ul class="space-y-2">
+          <li>
+            <a href="#" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 text-sm transition-colors">
+              Documentation
+            </a>
+          </li>
+          <li>
+            <a href="#" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 text-sm transition-colors">
+              Guide
+            </a>
+          </li>
+          <li>
+            <a href="#" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 text-sm transition-colors">
+              Support
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Newsletter - Couleurs Douces -->
+      <div class="space-y-4">
+        <h3 class="text-sm font-semibold text-gray-800 dark:text-white">Newsletter</h3>
+        <p class="text-gray-600 dark:text-gray-300 text-sm">
+          Restez informé des dernières fonctionnalités.
+        </p>
+        <div class="space-y-2">
+          <input 
+            type="email" 
+            placeholder="votre@email.com"
+            class="w-full px-3 py-2 bg-white dark:bg-gray-800 border border-blue-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+          <button class="w-full px-3 py-2 bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white font-medium rounded-lg transition-all duration-200 text-sm shadow-lg hover:shadow-xl">
+            S'abonner
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barre inférieure - Couleurs Douces -->
+  <div class="border-t border-blue-200 dark:border-indigo-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+      <div class="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
+        <div class="text-gray-600 dark:text-gray-400 text-sm">
+          © 2025 MonGlobe. Tous droits réservés.
+        </div>
+        <div class="flex space-x-6 text-sm">
+          <a href="#" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors">
+            Confidentialité
+          </a>
+          <a href="#" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors">
+            Conditions
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
 </footer>

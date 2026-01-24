@@ -1,50 +1,175 @@
-<nav class="fixed top-0 left-0 w-full bg-gray-700 text-white shadow z-50">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex justify-between items-center h-16">
+<nav class="fixed top-0 left-0 w-full z-50 bg-white/95 dark:bg-indigo-900/95 backdrop-blur-md border-b border-blue-100 dark:border-indigo-800 transition-all duration-200">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex justify-between items-center h-14">
 
-      <!-- Logo -->
-      <span
-        *ngIf="!menuOpen || innerWidth >= 768"
-        class="text-xl font-bold tracking-wide"
-      >
-        MonGlobe
-      </span>
+      <!-- Logo doux -->
+      <a routerLink="/" class="flex items-center space-x-2 group">
+        <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 dark:from-blue-600 dark:to-purple-600 rounded-lg flex items-center justify-center group-hover:from-blue-600 group-hover:to-purple-600 dark:group-hover:from-blue-700 dark:group-hover:to-purple-700 transition-all duration-200 shadow-lg">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <span class="text-lg font-semibold text-gray-800 dark:text-white">MonGlobe</span>
+      </a>
 
-      <!-- Bouton hamburger mobile -->
-      <button
-        class="md:hidden text-white text-2xl focus:outline-none"
-        (click)="toggleMenu()"
-      >
-        <span *ngIf="!menuOpen">&#9776;</span>
-        <span *ngIf="menuOpen">&times;</span>
-      </button>
-
-      <!-- Liens -->
-      <div
-        [class.flex]="menuOpen || innerWidth >= 768"
-        [class.hidden]="!menuOpen && innerWidth < 768"
-        class="absolute md:static top-16 left-0 w-full md:w-auto bg-gray-700 md:bg-transparent flex-col md:flex-row items-center md:items-center md:gap-6 p-4 md:p-0 transition-all duration-300"
-      >
-        <a
-          routerLink="/"
-          class="block md:inline-block py-2 px-4 hover:text-blue-400 font-medium text-center"
-          (click)="menuOpen=false"
-        >
+      <!-- Desktop Navigation -->
+      <div class="hidden sm:flex items-center space-x-8">
+        <a routerLink="/" 
+           routerLinkActive="text-blue-600 dark:text-blue-400"
+           [class.text-gray-600]="!isDark"
+           [class.text-gray-400]="isDark"
+           [class.hover:text-blue-600]="!isDark"
+           [class.hover:text-blue-400]="isDark"
+           class="font-medium transition-colors duration-200 text-sm">
           Accueil
         </a>
-        <a
-          routerLink="/countries"
-          class="block md:inline-block py-2 px-4 hover:text-blue-400 font-medium text-center"
-          (click)="menuOpen=false"
-        >
+        <a routerLink="/countries" 
+           routerLinkActive="text-blue-600 dark:text-blue-400"
+           [class.text-gray-600]="!isDark"
+           [class.text-gray-400]="isDark"
+           [class.hover:text-blue-600]="!isDark"
+           [class.hover:text-blue-400]="isDark"
+           class="font-medium transition-colors duration-200 text-sm">
           Pays
         </a>
-        <a
-          routerLink="/pokemons"
-          class="block md:inline-block py-2 px-4 hover:text-blue-400 font-medium text-center"
-          (click)="menuOpen=false"
-        >
+        <a routerLink="/pokemon" 
+           routerLinkActive="text-purple-600 dark:text-purple-400"
+           [class.text-gray-600]="!isDark"
+           [class.text-gray-400]="isDark"
+           [class.hover:text-purple-600]="!isDark"
+           [class.hover:text-purple-400]="isDark"
+           class="font-medium transition-colors duration-200 text-sm">
           Pokémons
+        </a>
+        <a routerLink="/favorites" 
+           routerLinkActive="text-rose-600 dark:text-rose-400"
+           [class.text-gray-600]="!isDark"
+           [class.text-gray-400]="isDark"
+           [class.hover:text-rose-600]="!isDark"
+           [class.hover:text-rose-400]="isDark"
+           class="font-medium transition-colors duration-200 text-sm">
+          Favoris
+        </a>
+      </div>
+
+      <!-- Actions droite -->
+      <div class="flex items-center space-x-3">
+        <!-- Menu utilisateur -->
+        <div *ngIf="authService.currentUser()" class="relative">
+          <button
+            (click)="menuOpen = !menuOpen"
+            class="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/80 hover:bg-white border border-white shadow-sm transition"
+          >
+            <span class="text-sm font-semibold text-gray-800">{{ authService.currentUser()?.username }}</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-semibold">{{ authService.currentUser()?.role }}</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+
+          <div *ngIf="menuOpen" class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-200 z-50">
+            <a *ngIf="authService.isAdmin()" routerLink="/users" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-t-xl">Utilisateurs</a>
+            <button (click)="resetPassword()" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Réinitialiser mot de passe</button>
+            <hr class="my-1 border-gray-200" />
+            <button (click)="logout()" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 rounded-b-xl">Déconnexion</button>
+          </div>
+        </div>
+
+        <!-- Bouton thème -->
+        <button (click)="toggleTheme()" 
+                [class.bg-blue-100]="!isDark"
+                [class.bg-indigo-700]="isDark"
+                [class.text-gray-700]="!isDark"
+                [class.text-gray-400]="isDark"
+                [class.hover:bg-blue-200]="!isDark"
+                [class.hover:bg-indigo-600]="isDark"
+                class="p-2 rounded-lg transition-colors duration-200">
+          <svg *ngIf="!isDark" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+          </svg>
+          <svg *ngIf="isDark" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          </svg>
+        </button>
+
+        <!-- Bouton hamburger mobile -->
+        <button (click)="toggleMenu()" 
+                [class.text-gray-600]="!isDark"
+                [class.text-gray-400]="isDark"
+                class="sm:hidden p-2 rounded-lg hover:bg-blue-100 dark:hover:bg-indigo-700 transition-colors duration-200">
+          <svg *ngIf="!menuOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg *ngIf="menuOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div *ngIf="menuOpen" 
+         class="sm:hidden border-t border-blue-200 dark:border-indigo-700">
+      <div class="py-2">
+        <a routerLink="/" 
+           (click)="menuOpen=false"
+           routerLinkActive="bg-blue-100 dark:bg-indigo-700 text-blue-600 dark:text-blue-400"
+           [class.text-gray-600]="!isDark"
+           [class.text-gray-400]="isDark"
+           [class.hover:bg-blue-100]="!isDark"
+           [class.hover:bg-indigo-700]="isDark"
+           class="block px-4 py-3 font-medium transition-colors duration-200 text-sm">
+          <div class="flex items-center space-x-3">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+            </svg>
+            <span>Accueil</span>
+          </div>
+        </a>
+        <a routerLink="/countries" 
+           (click)="menuOpen=false"
+           routerLinkActive="bg-blue-100 dark:bg-indigo-700 text-blue-600 dark:text-blue-400"
+           [class.text-gray-600]="!isDark"
+           [class.text-gray-400]="isDark"
+           [class.hover:bg-blue-100]="!isDark"
+           [class.hover:bg-indigo-700]="isDark"
+           class="block px-4 py-3 font-medium transition-colors duration-200 text-sm">
+          <div class="flex items-center space-x-3">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span>Pays</span>
+          </div>
+        </a>
+        <a routerLink="/pokemon" 
+           (click)="menuOpen=false"
+           routerLinkActive="bg-purple-100 dark:bg-indigo-700 text-purple-600 dark:text-purple-400"
+           [class.text-gray-600]="!isDark"
+           [class.text-gray-400]="isDark"
+           [class.hover:bg-purple-100]="!isDark"
+           [class.hover:bg-indigo-700]="isDark"
+           class="block px-4 py-3 font-medium transition-colors duration-200 text-sm">
+          <div class="flex items-center space-x-3">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+            <span>Pokémons</span>
+          </div>
+        </a>
+        <a routerLink="/favorites" 
+           (click)="menuOpen=false"
+           routerLinkActive="bg-rose-100 dark:bg-indigo-700 text-rose-600 dark:text-rose-400"
+           [class.text-gray-600]="!isDark"
+           [class.text-gray-400]="isDark"
+           [class.hover:bg-rose-100]="!isDark"
+           [class.hover:bg-indigo-700]="isDark"
+           class="block px-4 py-3 font-medium transition-colors duration-200 text-sm">
+          <div class="flex items-center space-x-3">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.277a4.5 4.5 0 000 6.364L12 20.364l7.682-7.723a4.5 4.5 0 00-6.364-6.364L12 7.59l-1.318-1.313a4.5 4.5 0 00-6.364 0z"></path>
+            </svg>
+            <span>Favoris</span>
+          </div>
         </a>
       </div>
     </div>

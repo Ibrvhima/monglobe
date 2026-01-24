@@ -1,0 +1,49 @@
+<div class="map-container">
+  <div id="map" class="map"></div>
+  
+  <!-- Contrôles personnalisés -->
+  <div class="map-controls">
+    <button 
+      (click)="recenterMap()" 
+      class="control-btn"
+      title="Recentrer la carte"
+    >
+      🎯
+    </button>
+    <button 
+      (click)="setZoom(zoom + 1)" 
+      class="control-btn"
+      title="Zoomer"
+    >
+      ➕
+    </button>
+    <button 
+      (click)="setZoom(zoom - 1)" 
+      class="control-btn"
+      title="Dézoomer"
+    >
+      ➖
+    </button>
+  </div>
+  
+  <!-- Loader -->
+  <div *ngIf="!map" class="map-loader">
+    <div class="loader-spinner"></div>
+    <p>Chargement de la carte...</p>
+  </div>
+  
+  <!-- Fallback si la carte ne peut pas être chargée -->
+  <div *ngIf="!latitude || !longitude || latitude === 0 || longitude === 0" class="map-error">
+    <div class="error-content">
+      <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 2m0 0l4.553 2.724A1 1 0 0115 5.618v10.764a1 1 0 01-.553.894L9 20m0 0V2m0 0l4.553 2.724A1 1 0 0015 5.618v10.764a1 1 0 01-.553.894L9 20"></path>
+      </svg>
+      <h3 class="text-lg font-medium text-gray-600 mb-2">Carte non disponible</h3>
+      <p class="text-gray-500 text-sm">Coordonnées géographiques non disponibles pour ce pays</p>
+      <div class="mt-4 text-xs text-gray-400">
+        Latitude: {{ latitude || 'N/A' }}<br>
+        Longitude: {{ longitude || 'N/A' }}
+      </div>
+    </div>
+  </div>
+</div>

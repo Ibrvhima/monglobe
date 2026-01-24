@@ -1,14 +1,20 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Globe, Twitter, Github, Linkedin } from 'lucide-angular';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [],
-  template: `
-    <footer class="bg-gray-900 text-white text-center py-4 mt-auto">
-      © 2025 Explore World. Tous droits réservés.
-    </footer>
-  `,
-  styles: [``],
+  imports: [RouterLink],
+  templateUrl: './footer.component.html',
 })
-export class FooterComponent {}
+export class FooterComponent {
+  
+  // Icônes Lucide
+  icons = {
+    globe: Globe,
+    twitter: Twitter,
+    github: Github,
+    linkedin: Linkedin
+  };
+}

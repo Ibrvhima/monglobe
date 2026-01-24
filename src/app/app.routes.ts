@@ -1,13 +1,19 @@
 import { Routes } from '@angular/router';
 import { HeroComponent } from './pages/home/home.component';
+import { authGuard } from './auth/guards/auth.guard';
+import { adminGuard } from './auth/guards/admin.guard';
 
 export const routes: Routes = [
-  // Page d'accueil
-  { path: '', component: HeroComponent },
+  // Login (public)
+  { path: 'login', loadComponent: () => import('./auth/pages/login/login.component').then(m => m.LoginComponent) },
+
+  // Page d'accueil (protégée)
+  { path: '', component: HeroComponent, canActivate: [authGuard] },
 
   // Module Pays (lazy standalone components)
   {
     path: 'countries',
+    canActivate: [authGuard],
     children: [
       {
         path: '',
@@ -26,26 +32,58 @@ export const routes: Routes = [
     ],
   },
 
-  // Module Pokémons (lazy standalone components)
+  // Module Pokémon
   {
-  path: 'pokemons',
-  children: [
-    {
-      path: '',
-      loadComponent: () =>
-        import('./pokemons/pages/pokemon-list/pokemon-list.component')
-          .then(m => m.PokemonListComponent),
-    },
-    {
-      path: ':name',
-      loadComponent: () =>
-        import('./pokemons/pages/pokemon-detail/pokemon-detail.component')
-          .then(m => m.PokemonDetailComponent),
-    },
-  ],
-},
+    path: 'pokemon',
+    canActivate: [authGuard],
+    children: [
+      {
+        path: '',
+        loadComponent: () =>
+          import('./pokemons/pages/pokemon-list/pokemon-list.component').then(
+            (m) => m.PokemonListComponent
+          ),
+      },
+      {
+        path: ':name',
+        loadComponent: () =>
+          import('./pokemons/pages/pokemon-detail/pokemon-detail.component').then(
+            (m) => m.PokemonDetailComponent
+          ),
+      },
+    ],
+  },
+
+  // Favoris
+  {
+    path: 'favorites',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/favorites/favorites.component').then(
+        (m) => m.FavoritesComponent
+      ),
+  },
+
+  // Users (admin only)
+  {
+    path: 'users',
+    canActivate: [authGuard, adminGuard],
+    loadComponent: () =>
+      import('./auth/pages/users/users.component').then(
+        (m) => m.UsersComponent
+      ),
+  },
+
+  // Page 404
+  {
+    path: 'not-found',
+    loadComponent: () =>
+      import('./pages/not-found/not-found.component').then(
+        (m) => m.NotFoundComponent
+      ),
+  },
 
 
-  // Fallback 404 → redirige vers accueil
-  { path: '**', redirectTo: '', pathMatch: 'full' },
+  // Fallback 404
+  { path: '**', redirectTo: 'not-found', pathMatch: 'full' },
 ];

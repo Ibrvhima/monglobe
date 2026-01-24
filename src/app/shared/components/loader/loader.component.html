@@ -1,0 +1,19 @@
+<div [class]="containerClasses()">
+  <!-- Spinner principal -->
+  <div class="relative">
+    <div [class]="sizeClasses() + ' border-4 border-gray-200 dark:border-gray-700 rounded-full'"></div>
+    <div [class]="sizeClasses() + ' absolute top-0 left-0 border-4 border-blue-600 rounded-full border-t-transparent animate-spin'"></div>
+  </div>
+
+  <!-- Texte optionnel -->
+  <p *ngIf="text" class="mt-4 text-gray-600 dark:text-gray-400 text-sm font-medium animate-pulse">
+    {{ text }}
+  </p>
+
+  <!-- Dots animés supplémentaires -->
+  <div *ngIf="!text" class="flex space-x-1 mt-2">
+    <div class="w-2 h-2 bg-blue-600 rounded-full animate-bounce" style="animation-delay: 0ms;"></div>
+    <div class="w-2 h-2 bg-blue-600 rounded-full animate-bounce" style="animation-delay: 150ms;"></div>
+    <div class="w-2 h-2 bg-blue-600 rounded-full animate-bounce" style="animation-delay: 300ms;"></div>
+  </div>
+</div>

@@ -6,33 +6,47 @@
   </div>
 
   <!-- Contenu principal -->
-  <div *ngIf="!loading && pokemon" class="bg-white rounded-2xl shadow p-6">
+  <div *ngIf="!loading && pokemon" class="bg-white rounded-2xl shadow overflow-hidden">
 
-    <!-- Header rapide -->
-    <div class="flex flex-col md:flex-row items-center gap-6">
-      <img
-        [src]="pokemon.sprite"
-        [alt]="pokemon.name"
-        class="w-40 h-40 object-contain"
-      />
-      <div class="text-center md:text-left">
-        <h1 class="text-3xl font-extrabold capitalize">{{ pokemon.name }}</h1>
-        <p class="text-gray-500">#{{ pokemon.id }}</p>
+    <!-- Hero header -->
+    <div class="bg-gradient-to-r from-blue-600 to-purple-600 p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row items-center gap-6">
+        <div class="bg-white/15 rounded-2xl p-4">
+          <img
+            [src]="pokemon.sprite"
+            [alt]="pokemon.name"
+            (error)="onImageError($event)"
+            loading="lazy"
+            class="w-36 h-36 sm:w-44 sm:h-44 object-contain drop-shadow"
+          />
+        </div>
 
-        <!-- Types -->
-        <div class="flex gap-2 justify-center md:justify-start mt-2">
-          <span *ngFor="let type of pokemon.types"
-                class="px-3 py-1 rounded-full text-sm font-semibold text-white"
-                [ngClass]="{
-                  'bg-red-500': type.type.name === 'fire',
-                  'bg-blue-500': type.type.name === 'water',
-                  'bg-green-500': type.type.name === 'grass',
-                  'bg-yellow-400': type.type.name === 'electric',
-                  'bg-purple-500': type.type.name === 'poison',
-                  'bg-gray-500': type.type.name === 'normal'
-                }">
-            {{ type.type.name }}
-          </span>
+        <div class="text-center sm:text-left text-white">
+          <div class="flex items-center justify-center sm:justify-start gap-3">
+            <div class="text-sm font-semibold opacity-90">#{{ pokemon.id }}</div>
+            <button
+              type="button"
+              (click)="toggleFavorite()"
+              class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/20 border border-white/20 shadow-sm flex items-center justify-center transition"
+              [attr.aria-label]="isFavorite() ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+            >
+              <span class="text-lg" [class.text-red-200]="isFavorite()" [class.text-white]="!isFavorite()">
+                {{ isFavorite() ? '♥' : '♡' }}
+              </span>
+            </button>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl font-extrabold capitalize">{{ pokemon.name }}</h1>
+
+          <div class="flex flex-wrap gap-2 justify-center sm:justify-start mt-3">
+            <span
+              *ngFor="let t of pokemon.types"
+              class="px-3 py-1 rounded-full text-sm font-semibold"
+              [ngClass]="getTypeClass(t.type.name)"
+            >
+              {{ t.type.name }}
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -43,49 +57,55 @@
     </div>
 
     <!-- Stats & Abilities -->
-    <div *ngIf="statsLoaded" class="mt-6">
-
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-        <div class="bg-gray-100 rounded-xl p-3">
-          <p class="text-sm text-gray-500">Taille</p>
-          <p class="font-bold">{{ pokemon.height / 10 }} m</p>
+    <div *ngIf="statsLoaded" class="p-6 sm:p-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-gray-50 rounded-2xl p-4 text-center">
+          <div class="text-xs font-semibold text-gray-500">Taille</div>
+          <div class="text-lg font-extrabold text-gray-900">{{ pokemon.height / 10 }} m</div>
         </div>
-        <div class="bg-gray-100 rounded-xl p-3">
-          <p class="text-sm text-gray-500">Poids</p>
-          <p class="font-bold">{{ pokemon.weight / 10 }} kg</p>
+        <div class="bg-gray-50 rounded-2xl p-4 text-center">
+          <div class="text-xs font-semibold text-gray-500">Poids</div>
+          <div class="text-lg font-extrabold text-gray-900">{{ pokemon.weight / 10 }} kg</div>
         </div>
-        <div class="bg-gray-100 rounded-xl p-3 col-span-2">
-          <p class="text-sm text-gray-500">Abilities</p>
-          <p class="font-bold capitalize">
-            <span *ngFor="let ab of pokemon.abilities; let last = last">
-              {{ ab.ability.name }}<span *ngIf="!last">, </span>
+        <div class="bg-gray-50 rounded-2xl p-4 md:col-span-2">
+          <div class="text-xs font-semibold text-gray-500 mb-2">Abilities</div>
+          <div class="flex flex-wrap gap-2">
+            <span
+              *ngFor="let ab of pokemon.abilities"
+              class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-sm font-semibold capitalize"
+            >
+              {{ ab.ability.name }}
             </span>
-          </p>
+          </div>
         </div>
       </div>
 
       <!-- Statistiques -->
       <div class="mt-8">
-        <h2 class="text-xl font-bold mb-4">Statistiques</h2>
-        <div *ngFor="let stat of pokemon.stats" class="mb-3">
-          <div class="flex justify-between text-sm font-semibold capitalize">
+        <h2 class="text-xl font-extrabold text-gray-900 mb-4">Statistiques</h2>
+
+        <div *ngFor="let stat of pokemon.stats" class="mb-4">
+          <div class="flex justify-between text-sm font-semibold capitalize text-gray-700">
             <span>{{ stat.stat.name }}</span>
             <span>{{ stat.base_stat }}</span>
           </div>
-          <div class="w-full bg-gray-200 rounded-full h-2">
-            <div class="bg-blue-600 h-2 rounded-full"
-                 [style.width.%]="stat.base_stat > 100 ? 100 : stat.base_stat">
-            </div>
+          <div class="w-full bg-gray-200 rounded-full h-3 mt-2 overflow-hidden">
+            <div
+              class="h-3 rounded-full"
+              [ngClass]="getStatBarClass(stat.base_stat)"
+              [style.width.%]="getStatPercent(stat.base_stat)"
+            ></div>
           </div>
         </div>
       </div>
-
     </div>
 
     <!-- Retour -->
-    <div class="text-center mt-8">
-      <a routerLink="/pokemons"
-         class="inline-flex items-center gap-2 text-sm text-blue-600 hover:text-blue-800 font-medium">
+    <div class="px-6 sm:px-8 pb-8">
+      <a
+        routerLink="/pokemon"
+        class="inline-flex items-center gap-2 text-sm text-blue-700 hover:text-blue-900 font-semibold"
+      >
         ← Retour aux Pokémons
       </a>
     </div>

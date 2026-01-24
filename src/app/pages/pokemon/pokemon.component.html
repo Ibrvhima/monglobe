@@ -1,0 +1,409 @@
+<style>
+/* Animations personnalisées */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Styles pour les cartes Pokémon */
+.pokemon-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pokemon-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Animation pour l'image Pokémon */
+.pokemon-image {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Modal animations */
+.modal-backdrop {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 640px) {
+  .pokemon-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .modal-content {
+    margin: 1rem;
+    max-height: calc(100vh - 2rem);
+  }
+}
+
+/* Loading animation */
+.pokeball-loader {
+  width: 60px;
+  height: 60px;
+  border: 8px solid #e5e7eb;
+  border-top: 8px solid #ef4444;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Hover effects pour les boutons */
+.btn-pokemon {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-pokemon::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-pokemon:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* Animation pour les stats */
+.stat-value {
+  animation: pulse 2s infinite;
+}
+
+/* Custom scrollbar pour la modal */
+.modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+</style>
+
+<div class="min-h-screen bg-gradient-to-br from-red-50 to-blue-50">
+  <!-- Header Pokémon -->
+  <div class="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-40 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+      <div class="flex flex-col lg:flex justify-between items-center gap-6">
+        <div class="text-center lg:text-left">
+          <h1 class="text-4xl font-bold bg-gradient-to-r from-red-500 to-blue-500 bg-clip-text text-transparent mb-2">
+            🎮 Pokédex Interactif
+          </h1>
+          <p class="text-gray-600">Découvrez et explorez l'univers des Pokémon</p>
+        </div>
+        
+        <!-- Statistiques -->
+        <div class="flex flex-wrap gap-4 justify-center lg:justify-end">
+          <div class="bg-gradient-to-r from-red-500 to-red-600 text-white rounded-xl px-4 py-3 shadow-lg">
+            <div class="text-2xl font-bold">{{ pokemons.length }}</div>
+            <div class="text-xs opacity-90">Total Pokémon</div>
+          </div>
+          <div class="bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-xl px-4 py-3 shadow-lg">
+            <div class="text-2xl font-bold">{{ filteredPokemons.length }}</div>
+            <div class="text-xs opacity-90">Filtrés</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenu principal -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-8">
+    
+    <!-- 🔍 Filtres -->
+    <div class="bg-white rounded-2xl shadow-xl p-6 mb-8">
+      <div class="flex flex-col lg:flex gap-4">
+        <!-- Recherche -->
+        <div class="flex-1">
+          <div class="relative">
+            <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6M3 12a8 8 0 100-16 8 8 0 000 16z" />
+            </svg>
+            <input
+              type="text"
+              [(ngModel)]="searchTerm"
+              (ngModelChange)="onSearchChange()"
+              placeholder="Rechercher un Pokémon par nom ou ID..."
+              class="w-full pl-12 pr-4 py-4 rounded-full border-2 border-gray-200 bg-gray-50 focus:outline-none focus:ring-4 focus:ring-red-500 focus:border-red-500 focus:bg-white transition-all duration-200"
+            />
+          </div>
+        </div>
+        
+        <!-- Filtres par type -->
+        <div class="flex flex-wrap gap-2 justify-center lg:justify-start">
+          <button
+            *ngFor="let type of types"
+            (click)="selectedType = type; onTypeChange()"
+            [class]="selectedType === type ? 'ring-4 ring-red-500 transform scale-105' : ''"
+            [style]="selectedType === type ? 'background: ' + getTypeColor(type) : 'background: #e5e7eb'"
+            class="px-4 py-2 rounded-full text-white font-semibold transition-all duration-200 transform hover:-translate-y-1 hover:shadow-lg"
+          >
+            {{ type === 'all' ? '🎯 Tous' : type.charAt(0).toUpperCase() + type.slice(1) }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loader -->
+    <div *ngIf="loading" class="flex justify-center py-12">
+      <app-loader></app-loader>
+    </div>
+
+    <!-- 🎮 Grid Pokémon -->
+    <div *ngIf="!loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
+      <div
+        *ngFor="let pokemon of paginatedPokemons"
+        (click)="selectPokemon(pokemon)"
+        class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer overflow-hidden"
+      >
+        <!-- Image Pokémon -->
+        <div class="relative h-48 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
+          <img
+            [src]="getPokemonImage(pokemon)"
+            [alt]="pokemon.name"
+            (error)="onImageError($event, pokemon)"
+            class="w-32 h-32 object-contain transform group-hover:scale-110 transition-transform duration-300"
+          />
+          <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full shadow">
+            <span class="text-xs font-bold">#{{ pokemon.id.toString().padStart(3, '0') }}</span>
+          </div>
+        </div>
+
+        <!-- Contenu -->
+        <div class="p-4">
+          <h3 class="text-xl font-bold text-gray-900 mb-2 capitalize">{{ pokemon.name }}</h3>
+          
+          <!-- Types -->
+          <div class="flex flex-wrap gap-2 mb-3">
+            <span
+              *ngFor="let type of pokemon.types"
+              [style]="'background: ' + getTypeColor(type)"
+              class="px-3 py-1 rounded-full text-white text-xs font-semibold"
+            >
+              {{ type }}
+            </span>
+          </div>
+
+          <!-- Stats mini -->
+          <div class="grid grid-cols-2 gap-2 text-xs text-gray-600">
+            <div>⚡ {{ pokemon.stats.speed }}</div>
+            <div>💪 {{ pokemon.stats.attack }}</div>
+            <div>🛡️ {{ pokemon.stats.defense }}</div>
+            <div>❤️ {{ pokemon.stats.hp }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 📄 Pagination -->
+    <div *ngIf="!loading && totalPages > 1" class="flex justify-center items-center gap-2 flex-wrap">
+      <button
+        (click)="changePage(currentPage - 1)"
+        [disabled]="currentPage === 1"
+        class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+      >
+        ← Précédent
+      </button>
+
+      <button
+        *ngFor="let page of visiblePages"
+        (click)="changePage(page)"
+        [class]="currentPage === page ? 'bg-red-500 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'"
+        class="px-4 py-2 rounded-lg font-semibold transition-colors"
+      >
+        {{ page }}
+      </button>
+
+      <button
+        (click)="changePage(currentPage + 1)"
+        [disabled]="currentPage === totalPages"
+        class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+      >
+        Suivant →
+      </button>
+    </div>
+
+    <!-- Message si aucun résultat -->
+    <div *ngIf="!loading && filteredPokemons.length === 0" class="text-center py-12">
+      <div class="text-6xl mb-4">🔍</div>
+      <h3 class="text-xl font-semibold text-gray-600 mb-2">Aucun Pokémon trouvé</h3>
+      <p class="text-gray-500">Essayez une autre recherche ou modifiez les filtres</p>
+    </div>
+  </div>
+
+  <!-- 📋 Modal Détails -->
+  <div *ngIf="selectedPokemon" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" (click)="closeDetails()">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" (click)="$event.stopPropagation()">
+      <!-- Header Modal -->
+      <div class="relative h-64 bg-gradient-to-br" [style]="'background: ' + selectedPokemon.color">
+        <button
+          (click)="closeDetails()"
+          class="absolute top-4 right-4 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-colors"
+        >
+          ✕
+        </button>
+        
+        <div class="flex items-center justify-center h-full">
+          <img
+            [src]="getPokemonImage(selectedPokemon)"
+            [alt]="selectedPokemon.name"
+            (error)="onImageError($event, selectedPokemon)"
+            class="w-40 h-40 object-contain drop-shadow-2xl"
+          />
+        </div>
+      </div>
+
+      <!-- Contenu Modal -->
+      <div class="p-6">
+        <div class="text-center mb-6">
+          <h2 class="text-3xl font-bold text-gray-900 capitalize mb-2">{{ selectedPokemon.name }}</h2>
+          <p class="text-gray-600">#{{ selectedPokemon.id.toString().padStart(3, '0') }}</p>
+          
+          <!-- Types -->
+          <div class="flex justify-center gap-2 mb-4">
+            <span
+              *ngFor="let type of selectedPokemon.types"
+              [style]="'background: ' + getTypeColor(type)"
+              class="px-4 py-2 rounded-full text-white font-semibold"
+            >
+              {{ type }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="bg-gray-50 rounded-xl p-4 mb-6">
+          <p class="text-gray-700 text-center">{{ selectedPokemon.description }}</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="mb-6">
+          <h3 class="text-xl font-bold text-gray-900 mb-4">Statistiques</h3>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="w-24 text-sm font-medium">❤️ HP</span>
+              <div class="flex-1 bg-gray-200 rounded-full h-6">
+                <div
+                  class="h-6 rounded-full transition-all duration-500"
+                  [class]="getStatColor(selectedPokemon.stats.hp)"
+                  [style]="'width: ' + (selectedPokemon.stats.hp / 255 * 100) + '%'"
+                >
+                  <span class="text-white text-xs font-bold px-2">{{ selectedPokemon.stats.hp }}</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-24 text-sm font-medium">💪 Attaque</span>
+              <div class="flex-1 bg-gray-200 rounded-full h-6">
+                <div
+                  class="h-6 rounded-full transition-all duration-500"
+                  [class]="getStatColor(selectedPokemon.stats.attack)"
+                  [style]="'width: ' + (selectedPokemon.stats.attack / 255 * 100) + '%'"
+                >
+                  <span class="text-white text-xs font-bold px-2">{{ selectedPokemon.stats.attack }}</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-24 text-sm font-medium">🛡️ Défense</span>
+              <div class="flex-1 bg-gray-200 rounded-full h-6">
+                <div
+                  class="h-6 rounded-full transition-all duration-500"
+                  [class]="getStatColor(selectedPokemon.stats.defense)"
+                  [style]="'width: ' + (selectedPokemon.stats.defense / 255 * 100) + '%'"
+                >
+                  <span class="text-white text-xs font-bold px-2">{{ selectedPokemon.stats.defense }}</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-24 text-sm font-medium">⚡ Vitesse</span>
+              <div class="flex-1 bg-gray-200 rounded-full h-6">
+                <div
+                  class="h-6 rounded-full transition-all duration-500"
+                  [class]="getStatColor(selectedPokemon.stats.speed)"
+                  [style]="'width: ' + (selectedPokemon.stats.speed / 255 * 100) + '%'"
+                >
+                  <span class="text-white text-xs font-bold px-2">{{ selectedPokemon.stats.speed }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Infos supplémentaires -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-blue-50 rounded-xl p-4 text-center">
+            <div class="text-2xl mb-1">📏</div>
+            <div class="text-sm text-gray-600">Taille</div>
+            <div class="font-bold">{{ selectedPokemon.height }}m</div>
+          </div>
+          <div class="bg-green-50 rounded-xl p-4 text-center">
+            <div class="text-2xl mb-1">⚖️️</div>
+            <div class="text-sm text-gray-600">Poids</div>
+            <div class="font-bold">{{ selectedPokemon.weight }}kg</div>
+          </div>
+        </div>
+
+        <!-- Capacités -->
+        <div class="mt-6">
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Capacités</h3>
+          <div class="flex flex-wrap gap-2">
+            <span
+              *ngFor="let ability of selectedPokemon.abilities"
+              class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium"
+            >
+              {{ ability }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

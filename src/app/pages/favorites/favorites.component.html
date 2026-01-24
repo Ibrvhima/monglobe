@@ -1,0 +1,129 @@
+<div class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50">
+  <div class="max-w-6xl mx-auto p-4 pt-20">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
+      <div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-blue-700 to-purple-700 bg-clip-text text-transparent">
+          Favoris
+        </h1>
+        <p class="text-sm text-gray-600">Retrouve tes pays et Pokémon préférés</p>
+      </div>
+
+      <div class="flex gap-2">
+        <a routerLink="/countries" class="px-4 py-2 rounded-xl bg-white/80 border border-white shadow-sm hover:bg-white transition font-semibold text-sm">
+          Pays
+        </a>
+        <a routerLink="/pokemon" class="px-4 py-2 rounded-xl bg-white/80 border border-white shadow-sm hover:bg-white transition font-semibold text-sm">
+          Pokémon
+        </a>
+      </div>
+    </div>
+
+    <!-- Loader -->
+    <div *ngIf="loadingCountries || loadingPokemons" class="flex justify-center mt-10">
+      <div class="w-full">
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6">
+          <div
+            *ngFor="let _ of [1,2,3,4,5,6,7,8]"
+            class="bg-white rounded-2xl shadow p-4 animate-pulse"
+          >
+            <div class="h-24 sm:h-32 bg-gray-200 rounded-xl"></div>
+            <div class="mt-3 h-4 bg-gray-200 rounded"></div>
+            <div class="mt-2 h-4 bg-gray-100 rounded w-3/4 mx-auto"></div>
+          </div>
+        </div>
+        <div class="flex justify-center mt-6">
+          <app-loader></app-loader>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty state -->
+    <div *ngIf="!loadingCountries && !loadingPokemons && countries.length === 0 && pokemons.length === 0" class="mt-10">
+      <div class="bg-white/80 backdrop-blur rounded-2xl border border-white shadow-lg p-8 text-center">
+        <div class="text-5xl mb-3">💝</div>
+        <div class="text-lg font-extrabold text-gray-900">Aucun favori</div>
+        <div class="text-sm text-gray-600 mt-1">Explorez les pays et les Pokémon pour ajouter vos favoris !</div>
+        <div class="mt-4 flex gap-2 justify-center">
+          <a
+            routerLink="/countries"
+            class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold transition"
+          >
+            Explorer les pays
+          </a>
+          <a
+            routerLink="/pokemon"
+            class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold transition"
+          >
+            Explorer les Pokémon
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-6">
+      <!-- Countries favorites -->
+      <div class="bg-white/80 backdrop-blur rounded-2xl border border-white shadow-lg p-5">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-extrabold text-gray-900">Pays favoris</h2>
+          <span class="text-sm text-gray-600 font-semibold">{{ countries.length }}</span>
+        </div>
+
+        <div *ngIf="loadingCountries" class="flex justify-center py-6">
+          <app-loader></app-loader>
+        </div>
+
+        <div *ngIf="!loadingCountries && countries.length === 0" class="text-sm text-gray-600">
+          Aucun pays en favoris.
+        </div>
+
+        <div *ngIf="!loadingCountries && countries.length > 0" class="space-y-3">
+          <div *ngFor="let c of countries" class="flex items-center gap-3 p-3 rounded-xl bg-white shadow-sm border border-gray-100">
+            <img *ngIf="c.flag" [src]="c.flag" [alt]="c.name" class="w-10 h-7 rounded object-cover" />
+            <div class="flex-1 min-w-0">
+              <div class="font-extrabold text-gray-900 truncate">{{ c.name }}</div>
+              <div class="text-xs text-gray-500">{{ c.region }} • {{ c.cca3 }}</div>
+            </div>
+            <a [routerLink]="['/countries', c.cca3]" class="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 font-semibold text-xs border border-blue-100 hover:bg-blue-100 transition">
+              Ouvrir
+            </a>
+            <button (click)="removeCountry(c.cca3)" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-700 font-semibold text-xs border border-red-100 hover:bg-red-100 transition">
+              Retirer
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pokémon favorites -->
+      <div class="bg-white/80 backdrop-blur rounded-2xl border border-white shadow-lg p-5">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-extrabold text-gray-900">Pokémon favoris</h2>
+          <span class="text-sm text-gray-600 font-semibold">{{ pokemons.length }}</span>
+        </div>
+
+        <div *ngIf="loadingPokemons" class="flex justify-center py-6">
+          <app-loader></app-loader>
+        </div>
+
+        <div *ngIf="!loadingPokemons && pokemons.length === 0" class="text-sm text-gray-600">
+          Aucun Pokémon en favoris.
+        </div>
+
+        <div *ngIf="!loadingPokemons && pokemons.length > 0" class="space-y-3">
+          <div *ngFor="let p of pokemons" class="flex items-center gap-3 p-3 rounded-xl bg-white shadow-sm border border-gray-100">
+            <img *ngIf="p.image" [src]="p.image" [alt]="p.name" class="w-12 h-12 object-contain" />
+            <div class="flex-1 min-w-0">
+              <div class="font-extrabold text-gray-900 truncate capitalize">{{ p.name }}</div>
+              <div class="text-xs text-gray-500">#{{ p.id }}<span *ngIf="p.types?.length"> • {{ (p.types ?? []).slice(0,2).join(' / ') }}</span></div>
+            </div>
+            <a [routerLink]="['/pokemon', p.name]" class="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 font-semibold text-xs border border-blue-100 hover:bg-blue-100 transition">
+              Ouvrir
+            </a>
+            <button (click)="removePokemon(p.name)" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-700 font-semibold text-xs border border-red-100 hover:bg-red-100 transition">
+              Retirer
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

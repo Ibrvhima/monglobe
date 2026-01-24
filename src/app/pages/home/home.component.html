@@ -1,32 +1,205 @@
-<section
-  class="relative h-[80vh] flex flex-col items-center justify-center text-center text-white overflow-hidden mt-13 rounded-xl bg-cover bg-center"
-  style="background-image: url('https://cdn.pixabay.com/photo/2015/02/13/08/03/earth-634815_1280.jpg');"
->
-  <!-- Overlay sombre -->
-  <div class="absolute inset-0 bg-black/50"></div>
+<!-- Hero Section - Design Bleu et Blanc -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+  <!-- Background bleu -->
+  <div class="absolute inset-0 bg-blue-600">
+    <!-- Pattern subtil bleu -->
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-20 left-20 w-64 h-64 bg-blue-400 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-20 right-20 w-48 h-48 bg-blue-300 rounded-full blur-3xl"></div>
+    </div>
+  </div>
 
-  <!-- Contenu -->
-  <div class="relative px-6 sm:px-12 flex flex-col items-center gap-6">
-    <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
-      MonGlobe
+  <!-- Contenu principal -->
+  <div class="relative z-30 text-center px-4 sm:px-6 max-w-4xl mx-auto pt-16">
+    <!-- Badge bleu -->
+    <div class="inline-flex items-center px-4 py-2 bg-white/20 backdrop-blur-sm border border-blue-300 rounded-full text-blue-100 text-xs font-semibold mb-8">
+      <svg class="w-3 h-3 mr-2 text-blue-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+      </svg>
+      Découverte et exploration
+    </div>
+
+    <!-- Titre principal bleu et blanc -->
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
+      Explorez le Monde
+      <br>
+      <span class="text-blue-100">
+        Découvrez l'Aventure
+      </span>
     </h1>
-    <p class="text-sm sm:text-lg md:text-xl text-gray-200 max-w-xl">
-      Explorez le monde et capturez vos Pokémon préférés, tout en découvrant les pays !
+
+    <!-- Description blanche -->
+    <p class="text-base sm:text-lg text-blue-100 mb-8 max-w-2xl mx-auto leading-relaxed">
+      Une expérience immersive pour explorer les pays et découvrir des créatures fascinantes à travers le monde.
     </p>
 
-    <!-- Boutons CTA -->
-    <div class="flex flex-col sm:flex-row gap-4 mt-6">
+    <!-- Boutons CTA - Bleu et Blanc -->
+    <div class="flex flex-col sm:flex-row gap-3 justify-center mb-12">
       <a
         routerLink="/countries"
-        class="bg-blue-600 hover:bg-blue-700 transition-colors duration-300 text-white font-semibold py-3 px-6 rounded-xl shadow-lg"
+        class="px-6 py-3 bg-white hover:bg-blue-50 text-blue-600 font-medium rounded-lg transition-colors duration-200 flex items-center justify-center shadow-lg hover:shadow-xl"
       >
-        Explorer les pays
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        Explorer les Pays
       </a>
+      
       <a
-        routerLink="/pokemons"
-        class="bg-yellow-500 hover:bg-yellow-600 transition-colors duration-300 text-white font-semibold py-3 px-6 rounded-xl shadow-lg"
+        routerLink="/pokemon"
+        class="px-6 py-3 bg-blue-700 hover:bg-blue-800 text-white font-medium rounded-lg transition-colors duration-200 flex items-center justify-center shadow-lg hover:shadow-xl"
       >
-        Explorer les Pokémons
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+        </svg>
+        Découvrir les Pokémons
+      </a>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="animate-bounce">
+      <svg class="w-5 h-5 text-blue-200 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- Section Fonctionnalités - Bleu et Blanc -->
+<section id="features" class="py-16 sm:py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-12">
+      <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+        Fonctionnalités
+        <span class="text-blue-600"> Principales</span>
+      </h2>
+      <p class="text-base text-gray-600 max-w-2xl mx-auto">
+        Une expérience complète pour explorer et apprendre
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      <!-- Carte 1 - Bleu et Blanc -->
+      <div class="bg-white border border-blue-200 rounded-xl p-4 sm:p-6 hover:shadow-lg hover:border-blue-300 transition-all duration-200">
+        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-gray-900 mb-2">195+ Pays</h3>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          Informations détaillées sur chaque pays : drapeaux, capitales, populations et cultures.
+        </p>
+      </div>
+
+      <!-- Carte 2 - Bleu et Blanc -->
+      <div class="bg-white border border-blue-200 rounded-xl p-4 sm:p-6 hover:shadow-lg hover:border-blue-300 transition-all duration-200">
+        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-gray-900 mb-2">898 Pokémons</h3>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          Découvrez les caractéristiques de chaque Pokémon avec images HD et statistiques complètes.
+        </p>
+      </div>
+
+      <!-- Carte 3 - Bleu et Blanc -->
+      <div class="bg-white border border-blue-200 rounded-xl p-4 sm:p-6 hover:shadow-lg hover:border-blue-300 transition-all duration-200">
+        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-gray-900 mb-2">Design Moderne</h3>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          Interface moderne et responsive avec une expérience utilisateur fluide et intuitive.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section Explorer - Bleu et Blanc -->
+<section id="explore" class="py-16 sm:py-20 bg-blue-50">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-12">
+      <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+        Commencez l'Aventure
+      </h2>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8">
+      <!-- Carte Pays - Bleu et Blanc -->
+      <div class="bg-white border border-blue-200 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+        <div class="h-32 bg-blue-100 flex items-center justify-center group-hover:bg-blue-200 transition-all duration-300">
+          <svg class="w-16 h-16 text-blue-600 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Géographie Mondiale</h3>
+          <p class="text-gray-600 mb-4 text-sm">
+            Voyagez à travers les continents et découvrez les cultures, langues et merveilles du monde.
+          </p>
+          <a routerLink="/countries" 
+             class="inline-flex items-center text-blue-600 font-medium text-sm hover:text-blue-700 transition-colors">
+            Explorer les pays
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7-7m7 7V3"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Carte Pokémon - Bleu et Blanc -->
+      <div class="bg-white border border-blue-200 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+        <div class="h-32 bg-blue-100 flex items-center justify-center group-hover:bg-blue-200 transition-all duration-300">
+          <svg class="w-16 h-16 text-blue-600 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+          </svg>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Aventure Pokémon</h3>
+          <p class="text-gray-600 mb-4 text-sm">
+            Attrapez et découvrez les pouvoirs de centaines de créatures uniques dans cet univers fascinant.
+          </p>
+          <a routerLink="/pokemon" 
+             class="inline-flex items-center text-blue-600 font-medium text-sm hover:text-blue-700 transition-colors">
+            Découvrir les Pokémons
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7-7m7 7V3"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Final - Bleu et Blanc -->
+<section class="py-16 sm:py-20 bg-blue-600">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+    <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6">
+      Prêt à Explorer l'Infini ?
+    </h2>
+    <p class="text-base text-blue-100 mb-8">
+      Rejoignez des milliers d'utilisateurs et commencez votre aventure dès maintenant
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a
+        routerLink="/countries"
+        class="px-6 py-3 bg-white hover:bg-blue-50 text-blue-600 font-medium rounded-lg transition-colors duration-200 flex items-center justify-center shadow-lg hover:shadow-xl"
+      >
+        Explorer les Pays
+      </a>
+      
+      <a
+        routerLink="/pokemon"
+        class="px-6 py-3 bg-blue-700 hover:bg-blue-800 text-white font-medium rounded-lg transition-colors duration-200 flex items-center justify-center shadow-lg hover:shadow-xl"
+      >
+        Découvrir les Pokémons
       </a>
     </div>
   </div>

@@ -1,100 +1,186 @@
-<div class="max-w-5xl mx-auto px-4 py-10 mt-10">
-
+<div class="min-h-screen bg-gray-50">
   <!-- Loader -->
-  <div *ngIf="loading" class="flex justify-center mt-24">
+  <div *ngIf="loading" class="flex justify-center items-center min-h-screen">
     <app-loader></app-loader>
   </div>
 
-  <!-- Contenu -->
-  <div *ngIf="!loading && country" class="space-y-12">
-
-    <!-- 🏳️ HERO -->
-    <div class="rounded-3xl overflow-hidden shadow-xl bg-white">
-      <img
-        *ngIf="country.flags?.svg"
-        [src]="country.flags.svg"
-        [alt]="country.name.common"
-        class="w-full h-30 sm:h-44 md:h-56 lg:h-64 object-cover rounded-t-2xl"
-      />
-      <div class="p-6 text-center">
-        <h1 class="text-3xl font-extrabold text-gray-900">
-          {{ country.name.common }}
-        </h1>
-        <p class="mt-1 text-sm text-gray-500 tracking-wide uppercase">
-          {{ country.region }}
-        </p>
+  <!-- Contenu principal -->
+  <div *ngIf="!loading && country" class="max-w-7xl mx-auto px-4 sm:px-6 pt-32 pb-8">
+    
+    <!-- Hero Section avec Drapeau -->
+    <div class="relative rounded-2xl overflow-hidden shadow-xl bg-white mb-8">
+      <div class="relative h-64 sm:h-80 lg:h-96">
+        <img
+          *ngIf="country.flags && country.flags.svg"
+          [src]="country.flags.svg"
+          [alt]="country.name.common"
+          loading="lazy"
+          class="w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+        
+        <!-- Titre superposé -->
+        <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+          <div class="flex items-center gap-3 mb-2">
+            <img
+              *ngIf="country.flags && country.flags.svg"
+              [src]="country.flags.svg"
+              [alt]="country.name.common"
+              class="w-12 h-8 sm:w-16 sm:h-12 object-cover rounded shadow-lg"
+            />
+            <div>
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
+                {{ country.name.common }}
+              </h1>
+              <p class="text-lg text-gray-200 mt-1">{{ country.name.official }}</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span class="px-3 py-1 bg-white/20 backdrop-blur-sm text-white text-sm rounded-full">
+              {{ country.region }}
+            </span>
+            <span class="px-3 py-1 bg-white/20 backdrop-blur-sm text-white text-sm rounded-full">
+              {{ country.subregion }}
+            </span>
+            <span class="px-3 py-1 bg-white/20 backdrop-blur-sm text-white text-sm rounded-full">
+              {{ country.cca3 }}
+            </span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 📊 INFORMATIONS -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-
+    <!-- 📊 Statistiques principales -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
       <!-- Capitale -->
-      <div class="bg-white rounded-2xl shadow-sm p-5 text-center hover:shadow-md transition">
-        <p class="text-xs uppercase tracking-wide text-gray-400">Capitale</p>
-        <p class="mt-2 text-lg font-bold text-gray-800">
-          {{ capital || 'N/A' }}
-        </p>
+      <div class="bg-white rounded-xl shadow-sm p-6 text-center hover:shadow-md transition-all duration-200">
+        <svg class="w-8 h-8 text-blue-500 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+        </svg>
+        <p class="text-xs uppercase tracking-wide text-gray-500 mb-1">Capitale</p>
+        <p class="text-lg font-bold text-gray-900">{{ capital }}</p>
       </div>
 
       <!-- Population -->
-      <div class="bg-white rounded-2xl shadow-sm p-5 text-center hover:shadow-md transition">
-        <p class="text-xs uppercase tracking-wide text-gray-400">Population</p>
-        <p class="mt-2 text-lg font-bold text-gray-800">
-          {{ country.population | number }}
-        </p>
+      <div class="bg-white rounded-xl shadow-sm p-6 text-center hover:shadow-md transition-all duration-200">
+        <svg class="w-8 h-8 text-green-500 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2a3 3 0 00-5.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2a3 3 0 015.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+        </svg>
+        <p class="text-xs uppercase tracking-wide text-gray-500 mb-1">Population</p>
+        <p class="text-lg font-bold text-gray-900">{{ country.population | number }}</p>
       </div>
 
       <!-- Superficie -->
-      <div class="bg-white rounded-2xl shadow-sm p-5 text-center hover:shadow-md transition">
-        <p class="text-xs uppercase tracking-wide text-gray-400">Superficie</p>
-        <p class="mt-2 text-lg font-bold text-gray-800">
-          {{ country.area | number }} km²
-        </p>
+      <div class="bg-white rounded-xl shadow-sm p-6 text-center hover:shadow-md transition-all duration-200">
+        <svg class="w-8 h-8 text-purple-500 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path>
+        </svg>
+        <p class="text-xs uppercase tracking-wide text-gray-500 mb-1">Superficie</p>
+        <p class="text-lg font-bold text-gray-900">{{ country.area | number }} km²</p>
       </div>
 
-      <!-- Coordonnées détaillées -->
-      <div class="bg-white rounded-2xl shadow-sm p-5 text-center hover:shadow-md transition">
-        <lucide-icon
-          name="map-pin"
-          class="w-6 h-6 text-indigo-500 mx-auto mb-2"
-        ></lucide-icon>
-        <p class="text-xs uppercase tracking-wide text-gray-400 mb-2">Coordonnées</p>
-        <div class="grid grid-cols-2 gap-2">
+      <!-- Densité -->
+      <div class="bg-white rounded-xl shadow-sm p-6 text-center hover:shadow-md transition-all duration-200">
+        <svg class="w-8 h-8 text-orange-500 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+        </svg>
+        <p class="text-xs uppercase tracking-wide text-gray-500 mb-1">Densité</p>
+        <p class="text-lg font-bold text-gray-900">{{ getDensity() | number }}/km²</p>
+      </div>
+    </div>
+
+    <!-- 🗺️ Carte et Coordonnées -->
+    <div class="grid lg:grid-cols-2 gap-8 mb-8">
+      <!-- Carte interactive -->
+      <div class="bg-white rounded-xl shadow-lg p-6">
+        <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+          <svg class="w-6 h-6 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+          Localisation
+        </h2>
+        
+        <!-- Carte interactive -->
+        <div class="h-64 rounded-lg overflow-hidden">
+          <app-interactive-map
+            [latitude]="country.latlng?.[0] || 0"
+            [longitude]="country.latlng?.[1] || 0"
+            [countryName]="country.name.common"
+            [zoom]="6"
+          ></app-interactive-map>
+        </div>
+        
+        <!-- Coordonnées -->
+        <div class="grid grid-cols-2 gap-4">
           <div>
-            <p class="text-xs text-gray-400">Latitude</p>
-            <p class="text-sm font-semibold text-gray-800">
-              {{ country.latlng?.[0] != null ? (country.latlng[0] | number:'1.3-3') : 'N/A' }}
+            <p class="text-xs text-gray-500">Latitude</p>
+            <p class="text-sm font-semibold text-gray-900">
+              {{ country.latlng && country.latlng[0] != null ? (country.latlng[0] | number:'1.3-3') : 'N/A' }}
             </p>
           </div>
           <div>
-            <p class="text-xs text-gray-400">Longitude</p>
-            <p class="text-sm font-semibold text-gray-800">
-              {{ country.latlng?.[1] != null ? (country.latlng[1] | number:'1.3-3') : 'N/A' }}
+            <p class="text-xs text-gray-500">Longitude</p>
+            <p class="text-sm font-semibold text-gray-900">
+              {{ country.latlng && country.latlng[1] != null ? (country.latlng[1] | number:'1.3-3') : 'N/A' }}
             </p>
           </div>
         </div>
-        <div *ngIf="country.altitude !== undefined" class="mt-2">
-          <p class="text-xs text-gray-400">Altitude</p>
-          <p class="text-sm font-semibold text-gray-800">
-            {{ country.altitude }} m
-          </p>
+      </div>
+
+      <!-- Informations additionnelles -->
+      <div class="bg-white rounded-xl shadow-lg p-6">
+        <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+          <svg class="w-6 h-6 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          Informations
+        </h2>
+        
+        <div class="space-y-3">
+          <div class="flex justify-between items-center py-2 border-b border-gray-100">
+            <span class="text-sm text-gray-600">Code pays</span>
+            <span class="text-sm font-medium text-gray-900">{{ country.cca3 }}</span>
+          </div>
+          <div class="flex justify-between items-center py-2 border-b border-gray-100">
+            <span class="text-sm text-gray-600">Indicatif</span>
+            <span class="text-sm font-medium text-gray-900">+{{ country.idd?.root }}</span>
+          </div>
+          <div class="flex justify-between items-center py-2 border-b border-gray-100">
+            <span class="text-sm text-gray-600">Domaine</span>
+            <span class="text-sm font-medium text-gray-900">.{{ country.tld?.[0] }}</span>
+          </div>
+          <div class="flex justify-between items-center py-2 border-b border-gray-100">
+            <span class="text-sm text-gray-600">Monnaie</span>
+            <span class="text-sm font-medium text-gray-900">{{ country.currencies?.[0]?.name }}</span>
+          </div>
+          <div class="flex justify-between items-center py-2">
+            <span class="text-sm text-gray-600">Langues</span>
+            <span class="text-sm font-medium text-gray-900">{{ getLanguages() }}</span>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- 🌦️ MÉTÉO -->
-    <div
-      *ngIf="weather"
-      class="rounded-3xl p-6 bg-linear-to-br from-blue-600 to-indigo-700 text-white shadow-xl"
-    >
-      <h2 class="text-xl font-bold text-center mb-6">
+    <!-- Météo -->
+    <div *ngIf="weather || weatherError" class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-xl shadow-lg p-6 mb-8 text-white">
+      <h2 class="text-xl font-bold text-center mb-6 flex items-center justify-center">
+        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1 0H3m0 0a4 4 0 004 4h9a5 5 0 10-.1 0H3m0 0a4 4 0 004 4h9a5 5 0 10-.1 0H3"></path>
+        </svg>
         Météo actuelle
       </h2>
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+      
+      <!-- Erreur météo -->
+      <div *ngIf="weatherError" class="text-center">
+        <p class="text-sm opacity-90">{{ weatherError }}</p>
+      </div>
+      
+      <!-- Données météo -->
+      <div *ngIf="weather" class="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
         <div>
           <p class="text-xs uppercase opacity-70">Température</p>
-          <p class="mt-2 text-lg font-bold">{{ weather.main.temp }}°C</p>
+          <p class="mt-2 text-2xl font-bold">{{ weather.main.temp }}°C</p>
         </div>
         <div>
           <p class="text-xs uppercase opacity-70">Climat</p>
@@ -102,25 +188,37 @@
         </div>
         <div>
           <p class="text-xs uppercase opacity-70">Humidité</p>
-          <p class="mt-2 text-lg font-bold">{{ weather.main.humidity }}%</p>
+          <p class="mt-2 text-2xl font-bold">{{ weather.main.humidity }}%</p>
         </div>
         <div>
           <p class="text-xs uppercase opacity-70">Vent</p>
-          <p class="mt-2 text-lg font-bold">{{ weather.wind.speed }} m/s</p>
+          <p class="mt-2 text-2xl font-bold">{{ weather.wind.speed }} m/s</p>
         </div>
       </div>
     </div>
 
-    <!-- 🔙 Bouton Retour -->
-    <div class="text-center mt-8">
+    <!-- 🔙 Actions -->
+    <div class="flex flex-col sm:flex gap-4 justify-center">
+      <button
+        (click)="toggleFavorite()"
+        [class]="isFavorite() ? 'bg-red-500 hover:bg-red-600' : 'bg-gray-200 hover:bg-gray-300 text-gray-700'"
+        class="px-6 py-3 rounded-lg font-medium transition-colors duration-200 flex items-center justify-center"
+      >
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.277L2.83 4.21l1.418 1.418m0 0L2.83 6.277v7.719M9 21l-5.5-5m5.5 5v-7.719m0 0h-7.219L12 16.519m-7.219 0H9.5407L12 13.819l3.18 3.18M15 6.681l-3.18 3.18M9 21l-5.5-5m5.5 5v-7.719m0 0h-7.219L12 13.819l3.18 3.18"></path>
+        </svg>
+        {{ isFavorite() ? 'Retirer des favoris' : 'Ajouter aux favoris' }}
+      </button>
+      
       <a
         routerLink="/countries"
-        class="inline-block px-6 py-2 bg-blue-600 text-white font-semibold rounded-2xl
-               shadow hover:bg-blue-700 transition"
+        class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors duration-200 flex items-center justify-center"
       >
-        ← Retour à la liste des pays
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+        </svg>
+        Retour à la liste
       </a>
     </div>
-
   </div>
 </div>
