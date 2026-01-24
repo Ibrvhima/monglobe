@@ -2,14 +2,23 @@
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
     <div class="flex justify-between items-center h-14">
 
-      <!-- Logo doux -->
-      <a routerLink="/" class="flex items-center space-x-2 group">
+      <!-- Logo desktop -->
+      <a routerLink="/" class="hidden sm:flex items-center space-x-2 group">
         <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 dark:from-blue-600 dark:to-purple-600 rounded-lg flex items-center justify-center group-hover:from-blue-600 group-hover:to-purple-600 dark:group-hover:from-blue-700 dark:group-hover:to-purple-700 transition-all duration-200 shadow-lg">
           <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
           </svg>
         </div>
         <span class="text-lg font-semibold text-gray-800 dark:text-white">MonGlobe</span>
+      </a>
+
+      <!-- Logo mobile (icône seule) -->
+      <a routerLink="/" class="sm:hidden flex items-center">
+        <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg flex items-center justify-center shadow-lg">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
       </a>
 
       <!-- Desktop Navigation -->
@@ -107,51 +116,6 @@
       </div>
     </div>
 
-    <!-- Mobile Header -->
-    <div class="sm:hidden flex justify-between items-center h-16">
-      <!-- Logo mobile -->
-      <a routerLink="/" class="flex items-center space-x-2">
-        <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg flex items-center justify-center shadow-lg">
-          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-          </svg>
-        </div>
-        <span class="text-lg font-semibold text-gray-800 dark:text-white">MonGlobe</span>
-      </a>
-
-      <!-- Actions droite mobile -->
-      <div class="flex items-center space-x-2">
-        <!-- Bouton thème mobile -->
-        <button (click)="toggleTheme()" 
-                [class.bg-blue-100]="!isDark"
-                [class.bg-indigo-700]="isDark"
-                [class.text-gray-700]="!isDark"
-                [class.text-gray-400]="isDark"
-                [class.hover:bg-blue-200]="!isDark"
-                [class.hover:bg-indigo-600]="isDark"
-                class="p-2 rounded-lg transition-colors duration-200">
-          <svg *ngIf="!isDark" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
-          </svg>
-          <svg *ngIf="isDark" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
-          </svg>
-        </button>
-
-        <!-- Bouton hamburger mobile -->
-        <button (click)="toggleMenu()" 
-                [class.text-gray-600]="!isDark"
-                [class.text-gray-400]="isDark"
-                class="p-2 rounded-lg hover:bg-blue-100 dark:hover:bg-indigo-700 transition-colors duration-200">
-          <svg *ngIf="!menuOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-          <svg *ngIf="menuOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
 
     <!-- Mobile Menu -->
     <div *ngIf="menuOpen" 
